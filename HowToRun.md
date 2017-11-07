@@ -1,0 +1,71 @@
+## 1 Run from WAR
+command : cd you_war_dir
+The current war directory should contain bellow files, you can copy these files from DIST directory.
+ 3rd
+ HowToRun
+ LICENSE
+ NOTICE
+ jetty-runner-8.1.9.v20130131.jar
+ startup.bat
+ startup.sh
+ syntax
+ tspConfig.xml
+
+``java -jar jetty-runner-8.1.9.v20130131.jar --port 8080  TSP.war``
+Or
+Run ``startup.bat`` or ``startup.sh`` base on your OS
+
+When you see console output "AbstractConnector:Started SelectChannelConnector@0.0.0.0:8080"
+That mean program started, using browse visitor "http://localhost:8080/TSP"
+
+## 2 Run From Source
+
+### 2.1 Install eclipse RAP IDE
+Download eclipse from "http://www.eclipse.org/downloads/"
+please choice "Eclipse for RCP and RAP Developers"
+after eclipse download,Enter Help->Welcome,choice "Install Target Platform"
+wait for Target Platform install finish.
+
+### 2.2 Import TSParser project 
+File->import...->General->Existing projects into workspace.
+select directory of TSParser
+
+### 2.3 Run
+Open plugin.xml, in overview table choice "launch a RAP application",
+the first time program will throw exception,please stop it.
+Please Menu->Run->Configurations...
+select RAP Application->TSP Application
+
+On Main table
+	Uncheck 		“Open application in”,
+	Servlet path: 		“/TSP”
+	Checked 		“use a fixed port:” value is 9090
+	Unchecked 		“Context path”
+	Checked 		“Start in development”
+	Check 			“Use default location”
+	Uncheck 		“Clear the instance area before location”
+
+On Bundles table
+	Unchecked all “org.eclipse.rap.demo.*”
+	Unchecked all “org.eclipse.rap.examples.*”
+
+On Arguments table
+	Program arguments: “-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl ${target.nl} -consoleLog -console”
+	VM arguments     : “-Declipse.ignoreApp=true -Dosgi.noShutdown=true -Dorg.eclipse.jetty.server.Request.maxFormKeys=10000”
+	working directory select other,value is “${workspace_loc:TSP_RAP}”
+
+Other table remain default.
+
+click Apply ,click Run
+Console output:
+“osgi> com.flylb.rap  Current Directory:/xxxxt/TSParser/.”
+that mean program running.
+
+Using browse visitor "http://localhost:9090/TSP"
+
+### 2.4 Build WAR
+Install "WAR product" from eclipse update .(currently i am used "Luna - http://download.eclipse.org/releases/luna")
+open "create_war.warproduct" ,export to TSP.war.
+
+
+
